@@ -15,7 +15,7 @@ const products = [
     size: '100ml',
     price: '$345 - $350',
     image: '/images/imagination.png',
-    description: 'A key to the boldest dreams. Imagination is the spirit of a traveler who explores the unknown. An oversized dose of Ambrox, the white gold of perfumery, combined with black tea from China.',
+    description: 'Eng jur\'atli orzular kaliti. Imagination — noma\'lumlikni o\'rganuvchi sayohatchining ruhi. Parfumeriyaning "oq oltini" bo\'lgan Ambroksning katta dozasi va Xitoyning qora choyi bilan uyg\'unligi.',
   },
   {
     id: 2,
@@ -23,7 +23,7 @@ const products = [
     size: '100ml',
     price: '$345 - $350',
     image: '/images/afternoon.png',
-    description: 'A plunge into an ocean of sensations. Feeling all the energy of the waves washing over the skin on a hot summer day. Master Perfumer Jacques Cavallier Belletrud pays homage to the citruses he loves so much.',
+    description: 'Tuyg\'ular okeaniga sho\'ng\'ish. Issiq yoz kunida terida to\'lqinlar energiyasini his qilish. Master-parfumer Jak Kavallie Beltrud o\'zi juda yaxshi ko\'radigan sitrus mevalariga hurmat bajo keltirmoqda.',
   },
   {
     id: 3,
@@ -31,7 +31,7 @@ const products = [
     size: '100ml',
     price: '$345 - $350',
     image: '/images/limmensite.png',
-    description: 'A whisper of ginger, a touch of grapefruit. L\'Immensité is a fresh, sharp fragrance that captures the infinite horizon. A combination of ginger, grapefruit, and labdanum.',
+    description: 'Zanjabil pichirlashi va greypfrut nafasi. L\'Immensité — cheksiz ufqni qamrab oluvchi tetiklantiruvchi va o\'tkir hid. Zanjabil, greypfrut va labdanumning ajoyib kombinatsiyasi.',
   },
   {
     id: 4,
@@ -39,7 +39,7 @@ const products = [
     size: '100ml',
     price: '$345 - $350',
     image: '/images/sun_song.png',
-    description: 'The euphoria of summer. A ray of sun on a beautiful day. Sun Song is a bright, floral fragrance that evokes the warmth of the sun on your skin with orange blossom and lemon.',
+    description: 'Yozgi eyforiya. Go\'zal kundagi quyosh nuri. Sun Song — apelsin guli va limon yordamida quyoshning teringizdagi issiqligini eslatuvchi yorqin va gulli atir.',
   },
   {
     id: 5,
@@ -47,7 +47,7 @@ const products = [
     size: '100ml',
     price: '$345 - $350',
     image: '/images/elves.png',
-    description: 'A celebration of femininity and elegance. eLVes is a delicate yet powerful scent that combines floral notes with a touch of modern sophistication, highlighting the brand\'s timeless legacy.',
+    description: 'Nafosat va nafislik bayrami. eLVes — brendning abadiy merosini ta\'kidlovchi, gulli notalarni zamonaviy murakkablik bilan birlashtirgan nozik, ammo kuchli hid.',
   },
   {
     id: 6,
@@ -55,7 +55,7 @@ const products = [
     size: '100ml',
     price: '$595 - $600',
     image: 'https://la.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-perfume-symphony--LP0249_PM2_Front%20view.png?wid=1000&hei=1000',
-    description: 'An extraordinary olfactory landscape. Part of the Les Extraits Collection, Symphony is a high-concentration fragrance that explores the boundaries of perfume. A radiant blend of ginger, grapefruit, and bergamot.',
+    description: 'G\'ayritabiiy hidlar landshafti. Les Extraits to\'plamining bir qismi bo\'lgan Symphony — atir chegaralarini o\'rganuvchi yuqori konsentratsiyali hid. Zanjabil, greypfrut va bergamotning yorqin uyg\'unligi.',
   },
 ];
 
@@ -75,7 +75,7 @@ export default function Home() {
       message: formData.get('message'),
     };
 
-    const text = `📬 *New Message from Parfume Store*\n\n👤 *Name:* ${data.name}\n📞 *Phone:* ${data.phone}\n💬 *Message:* ${data.message}`;
+    const text = `📬 *Atirlar do'konidan yangi xabar*\n\n👤 *Ism:* ${data.name}\n📞 *Telefon:* ${data.phone}\n💬 *Xabar:* ${data.message}`;
 
     try {
       const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
@@ -119,7 +119,7 @@ export default function Home() {
                 <div className={styles.modalDescription}>
                   <p>{selectedProduct.description}</p>
                 </div>
-                <button className={styles.modalBuyButton} onClick={() => setSelectedProduct(null)}>Close</button>
+                <button className={styles.modalBuyButton} onClick={() => setSelectedProduct(null)}>Yopish</button>
               </div>
             </div>
           </div>
@@ -130,15 +130,15 @@ export default function Home() {
       <nav className={styles.navbar}>
         <div className={styles.navContainer}>
           <div className={styles.navLinks}>
-            <a href="#">Fragrances</a>
+            <a href="#">Atirlar</a>
             <a href="#">Maison</a>
           </div>
           <div className={styles.logo}>
             LOUIS VUITTON
           </div>
           <div className={styles.navLinks}>
-            <a href="#">Search</a>
-            <a href="#contact">Contact</a>
+            <a href="#">Qidiruv</a>
+            <a href="#contact">Bog'lanish</a>
           </div>
         </div>
       </nav>
@@ -156,19 +156,19 @@ export default function Home() {
           />
         </div>
         <div className={styles.heroContent}>
-          <h1 className="animate-fade-in">Les Parfums</h1>
-          <p className="animate-fade-in">A journey through the senses, crafted with the finest essences.</p>
+          <h1 className="animate-fade-in">Atirlar To'plami</h1>
+          <p className="animate-fade-in">Eng sara essensiyalardan yaratilgan tuyg'ular bo'ylab sayohat.</p>
           <button className={styles.heroButton} onClick={() => {
             const el = document.getElementById('collection');
             el?.scrollIntoView({ behavior: 'smooth' });
-          }}>Explore the Collection</button>
+          }}>To'plamni Ko'rish</button>
         </div>
       </section>
 
       {/* Product Grid */}
       <section id="collection" className={styles.productsSection}>
         <div className="container">
-          <h2 className={styles.sectionTitle}>The Collection</h2>
+          <h2 className={styles.sectionTitle}>Eksklyuziv To'plam</h2>
           <div className={styles.productGrid}>
             {products.map((product) => (
               <div key={product.id} className={styles.productCard}>
@@ -183,9 +183,9 @@ export default function Home() {
                 </div>
                 <div className={styles.productInfo}>
                   <h3>{product.name}</h3>
-                  <p className={styles.productSize}>{product.size}</p>
+                  <p className={styles.productSize}>Hajmi: {product.size}</p>
                   <p className={styles.productPrice}>{product.price}</p>
-                  <button className={styles.buyButton} onClick={() => setSelectedProduct(product)}>Discover</button>
+                  <button className={styles.buyButton} onClick={() => setSelectedProduct(product)}>Batafsil</button>
                 </div>
               </div>
             ))}
@@ -196,26 +196,26 @@ export default function Home() {
       {/* Contact/Message Section */}
       <section id="contact" className={styles.contactSection}>
         <div className={styles.contactContainer}>
-          <h2>Personalize Your Journey</h2>
-          <p>Send us a message to inquire about exclusive scents or private consultations.</p>
+          <h2>Shaxsiy Maslahat Oling</h2>
+          <p>Eksklyuziv hidlar yoki shaxsiy maslahatlar haqida ma'lumot olish uchun bizga xabar yuboring.</p>
           <form className={styles.contactForm} onSubmit={handleContactSubmit}>
             <div className={styles.formGroup}>
-              <label htmlFor="name">Full Name</label>
-              <input type="text" id="name" name="name" placeholder="E.g. John Doe" required />
+              <label htmlFor="name">To'liq Ismingiz</label>
+              <input type="text" id="name" name="name" placeholder="Masalan: Ali Valiyev" required />
             </div>
             <div className={styles.formGroup}>
-              <label htmlFor="phone">Phone Number</label>
-              <input type="tel" id="phone" name="phone" placeholder="E.g. +1 234 567 8900" required />
+              <label htmlFor="phone">Telefon Raqamingiz</label>
+              <input type="tel" id="phone" name="phone" placeholder="Masalan: +998 90 123 45 67" required />
             </div>
             <div className={styles.formGroup}>
-              <label htmlFor="message">How can we assist you?</label>
-              <textarea id="message" name="message" placeholder="Your message here..." rows={4} required></textarea>
+              <label htmlFor="message">Sizga qanday yordam bera olamiz?</label>
+              <textarea id="message" name="message" placeholder="Xabaringizni bu yerga yozing..." rows={4} required></textarea>
             </div>
             <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
-              {isSubmitting ? 'Sending...' : 'Send Message'}
+              {isSubmitting ? 'Yuborilmoqda...' : 'Xabar Yuborish'}
             </button>
-            {submitStatus === 'success' && <p className={styles.successMessage}>Message sent successfully!</p>}
-            {submitStatus === 'error' && <p className={styles.errorMessage}>Failed to send message. Please try again.</p>}
+            {submitStatus === 'success' && <p className={styles.successMessage}>Xabar muvaffaqiyatli yuborildi!</p>}
+            {submitStatus === 'error' && <p className={styles.errorMessage}>Xabar yuborishda xatolik yuz berdi. Iltimos, qaytadan urunib ko'ring.</p>}
           </form>
         </div>
       </section>
@@ -226,13 +226,13 @@ export default function Home() {
           <div className={styles.footerContent}>
             <div className={styles.footerLogo}>LOUIS VUITTON</div>
             <div className={styles.footerLinks}>
-              <a href="#">Privacy Policy</a>
-              <a href="#">Terms of Service</a>
-              <a href="#">Follow Us</a>
+              <a href="#">Maxfiylik Siyosati</a>
+              <a href="#">Foydalanish Shartlari</a>
+              <a href="#">Bizni Kuzatib Boring</a>
             </div>
           </div>
           <div className={styles.copyright}>
-            © {new Date().getFullYear()} LOUIS VUITTON. All rights reserved.
+            © {new Date().getFullYear()} LOUIS VUITTON. Barcha huquqlar himoyalangan.
           </div>
         </div>
       </footer>
